@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>PAPYRUS — RESEARCH OS</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;700&family=JetBrains+Mono:wght@500;800&display=swap');
+
+  :root {
+    --bg: #000;
+    --fg: #fff;
+    --accent: #ff3e00;
+    --border: #fff;
+    --radius: 0;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { 
+    background: var(--bg); 
+    color: var(--fg); 
+    font-family: 'Space Grotesk', sans-serif; 
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* ─── Layout ─── */
+  .grid-bg {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+      linear-gradient(to right, #111 1px, transparent 1px),
+      linear-gradient(to bottom, #111 1px, transparent 1px);
+    background-size: 40px 40px;
+    z-index: -1;
+  }
+
+  header {
+    border-bottom: 4px solid var(--border);
+    padding: 24px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--bg);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo { font-weight: 700; font-size: 32px; letter-spacing: -0.05em; }
+  .status { font-family: var(--mono); font-size: 12px; display: flex; align-items: center; gap: 8px; }
+  .status-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+
+  /* ─── Hero ─── */
+  .hero { 
+    padding: 160px 40px; 
+    border-bottom: 4px solid var(--border);
+    display: flex; flex-direction: column; align-items: flex-start;
+    position: relative;
+  }
+  .hero h1 {
+    font-size: clamp(60px, 15vw, 180px);
+    line-height: 0.8; font-weight: 700;
+    letter-spacing: -0.08em; margin-bottom: 40px;
+    text-transform: uppercase;
+  }
+  .hero p {
+    font-size: 28px; max-width: 700px;
+    margin-bottom: 60px; font-weight: 400;
+    line-height: 1.1; letter-spacing: -0.02em;
+  }
+  .btn {
+    display: inline-block;
+    padding: 32px 64px;
+    background: var(--fg);
+    color: var(--bg);
+    text-decoration: none;
+    font-weight: 800;
+    font-size: 24px;
+    border: 4px solid var(--border);
+    transition: all 0.1s;
+    text-transform: uppercase;
+  }
+  .btn:hover {
+    background: var(--accent);
+    color: var(--fg);
+    transform: translate(-8px, -8px);
+    box-shadow: 16px 16px 0 var(--border);
+  }
+
+  /* ─── Stats Bar ─── */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 4px solid var(--border);
+    background: var(--bg);
+  }
+  .stat-item {
+    padding: 24px 40px;
+    border-right: 4px solid var(--border);
+    font-family: var(--mono);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-label { font-size: 12px; color: #666; margin-bottom: 8px; text-transform: uppercase; }
+  .stat-value { font-size: 20px; font-weight: 800; }
+
+  /* ─── Features ─── */
+  .features { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .feature-box {
+    padding: 80px 40px;
+    border-right: 4px solid var(--border);
+    border-bottom: 4px solid var(--border);
+    display: flex; flex-direction: column; gap: 24px;
+  }
+  .feature-box:nth-child(even) { border-right: none; }
+  .feature-box h3 { font-size: 48px; font-weight: 700; line-height: 0.9; text-transform: uppercase; letter-spacing: -0.04em; }
+  .feature-box p { font-size: 20px; line-height: 1.2; color: #aaa; max-width: 400px; }
+  .feature-box .tag { 
+    font-family: var(--mono); 
+    font-size: 12px; 
+    padding: 4px 12px; 
+    border: 2px solid var(--border); 
+    width: fit-content;
+    text-transform: uppercase;
+  }
+
+  /* ─── Marquee ─── */
+  .marquee {
+    border-bottom: 4px solid var(--border);
+    padding: 20px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .marquee-content {
+    display: inline-block;
+    animation: marquee 20s linear infinite;
+    font-size: 40px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ─── Big CTA ─── */
+  .big-cta {
+    padding: 160px 40px;
+    text-align: center;
+    border-bottom: 4px solid var(--border);
+  }
+  .big-cta h2 {
+    font-size: clamp(40px, 10vw, 120px);
+    line-height: 0.8;
+    margin-bottom: 60px;
+    text-transform: uppercase;
+    letter-spacing: -0.06em;
+  }
+
+  footer {
+    padding: 60px 40px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    font-family: var(--mono);
+    text-transform: uppercase;
+  }
+  .footer-col h4 { margin-bottom: 24px; font-size: 14px; color: #666; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 12px; font-size: 16px; font-weight: 800; }
+
+  @media (max-width: 1024px) {
+    .features { grid-template-columns: 1fr; }
+    .feature-box { border-right: none; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stat-item:nth-child(2) { border-right: none; }
+    .stat-item:nth-child(even) { border-right: none; }
+    footer { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  <div class="grid-bg"></div>
+  
+  <header>
+    <div class="logo">PAPYRUS</div>
+    <div class="status">
+      <span class="status-dot"></span>
+      BUILD V1.0.4 — STABLE
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>RESEARCH<br>WITHOUT<br>MERCY.</h1>
+    <p>The local-first research operating system. No clouds. No latency. No distractions. Just you and the papers.</p>
+    <a href="#" class="btn">GET WINDOWS BUILD</a>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-label">Memory Usage</div>
+      <div class="stat-value">~64MB</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">Cold Start</div>
+      <div class="stat-value">&lt;0.8s</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">Cloud Sync</div>
+      <div class="stat-value">0%</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-label">Data Ownership</div>
+      <div class="stat-value">100%</div>
+    </div>
+  </div>
+
+  <section class="features">
+    <div class="feature-box">
+      <div class="tag">Module 01</div>
+      <h3>INSTANT<br>CAPTURE.</h3>
+      <p>Bypass the download folder. One hotkey moves papers from arXiv directly into your local vault.</p>
+    </div>
+    <div class="feature-box">
+      <div class="tag">Module 02</div>
+      <h3>NATIVE<br>READER.</h3>
+      <p>A PDF engine built for speed. Linked annotations that live in your real markdown files.</p>
+    </div>
+    <div class="feature-box">
+      <div class="tag">Module 03</div>
+      <h3>VISUAL<br>CANVAS.</h3>
+      <p>Spatial research. Map connections on an infinite grid. Drag, drop, and link everything.</p>
+    </div>
+    <div class="feature-box">
+      <div class="tag">Module 04</div>
+      <h3>ZERO<br>LOCK-IN.</h3>
+      <p>Plain text files. Standard BibTeX. Your research is portable, permanent, and private.</p>
+    </div>
+  </section>
+
+  <div class="marquee">
+    <div class="marquee-content">
+      LOCAL-FIRST — NO CLOUD — MARKDOWN NATIVE — TAURI POWERED — FAST AS HELL — OPEN SOURCE — LOCAL-FIRST — NO CLOUD — MARKDOWN NATIVE — TAURI POWERED — FAST AS HELL — OPEN SOURCE — 
+    </div>
+  </div>
+
+  <section class="big-cta">
+    <h2>OWN YOUR<br>KNOWLEDGE.</h2>
+    <a href="#" class="btn">DOWNLOAD NOW</a>
+  </section>
+
+  <footer>
+    <div class="footer-col">
+      <h4>PAPYRUS</h4>
+      <p>The high-performance workspace for the modern researcher.</p>
+    </div>
+    <div class="footer-col">
+      <h4>SOURCE</h4>
+      <ul>
+        <li>GITHUB</li>
+        <li>RELEASES</li>
+        <li>LICENSE</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>SYSTEM</h4>
+      <ul>
+        <li>WINDOWS</li>
+        <li>LINUX</li>
+        <li>MACOS</li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Papyrus — Stop juggling 10 tools to read one paper.</title>
+<meta name="description" content="A local-first research companion. Capture papers, read PDFs, take notes, and publish — all in one fast, lightweight app.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --radius: 0.5rem;
+    --ff: 'Inter', -apple-system, system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  ::selection { background: hsl(var(--primary) / 0.15); }
+
+  html { scroll-behavior: smooth; }
+  body { 
+    font-family: var(--ff); 
+    background-color: hsl(var(--background)); 
+    color: hsl(var(--foreground)); 
+    -webkit-font-smoothing: antialiased; 
+  }
+
+  /* ─── Nav ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    background: hsl(var(--background) / 0.8);
+    border-bottom: 1px solid hsl(var(--border));
+  }
+  .nav-inner {
+    max-width: 1080px; margin: 0 auto; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between; height: 56px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; color: hsl(var(--foreground)); }
+  .nav-logo-icon { 
+    width: 24px; height: 24px; 
+    border-radius: calc(var(--radius) - 2px); 
+    background: hsl(var(--primary)); 
+    display: flex; align-items: center; justify-content: center; 
+    font-size: 12px; color: hsl(var(--primary-foreground)); font-weight: 800; 
+  }
+  .nav-logo span { font-size: 15px; font-weight: 700; letter-spacing: -0.03em; }
+  .nav-links { display: flex; gap: 24px; align-items: center; }
+  .nav-links a { font-size: 13px; color: hsl(var(--muted-foreground)); text-decoration: none; transition: color 0.15s; }
+  .nav-links a:hover { color: hsl(var(--foreground)); }
+  .nav-cta { 
+    font-size: 13px; font-weight: 600; 
+    color: hsl(var(--primary-foreground)); 
+    background: hsl(var(--primary)); 
+    border: none; border-radius: var(--radius); 
+    padding: 7px 16px; cursor: pointer; text-decoration: none; 
+    transition: opacity 0.15s; 
+  }
+  .nav-cta:hover { opacity: 0.9; }
+
+  /* ─── Hero ─── */
+  .hero {
+    max-width: 1080px; margin: 0 auto; padding: 140px 24px 80px;
+    text-align: center;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 500; color: hsl(var(--muted-foreground));
+    background: hsl(var(--muted) / 0.5); border: 1px solid hsl(var(--border));
+    border-radius: 9999px; padding: 4px 14px; margin-bottom: 24px;
+  }
+  .hero-badge .dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; }
+  .hero h1 {
+    font-size: clamp(40px, 7vw, 72px); font-weight: 800;
+    letter-spacing: -0.05em; line-height: 1; margin-bottom: 24px;
+    color: hsl(var(--foreground));
+  }
+  .hero p {
+    font-size: 17px; color: hsl(var(--muted-foreground)); max-width: 520px;
+    margin: 0 auto 36px; line-height: 1.7;
+  }
+  .hero-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14px; font-weight: 500; color: hsl(var(--primary-foreground));
+    background: hsl(var(--primary)); border: none; border-radius: var(--radius);
+    padding: 10px 20px; cursor: pointer; text-decoration: none;
+    transition: all 0.2s ease;
+  }
+  .btn-primary:hover { opacity: 0.9; }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14px; font-weight: 500; color: hsl(var(--foreground));
+    background: transparent; border: 1px solid hsl(var(--border));
+    border-radius: var(--radius); padding: 10px 20px; cursor: pointer;
+    text-decoration: none; transition: all 0.2s ease;
+  }
+  .btn-secondary:hover { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
+
+  /* ─── Features ─── */
+  .features { max-width: 1200px; margin: 0 auto 120px; padding: 0 24px; }
+  .features h2 { 
+    font-size: clamp(32px, 4vw, 48px); 
+    font-weight: 800; 
+    letter-spacing: -0.04em; 
+    text-align: center; 
+    margin-bottom: 16px;
+    color: hsl(var(--foreground));
+  }
+  .features-subtitle {
+    text-align: center; 
+    font-size: 18px; 
+    color: hsl(var(--muted-foreground)); 
+    margin-bottom: 64px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .features-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); 
+    gap: 24px; 
+  }
+  .feature-card {
+    background: hsl(var(--card)); 
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius); 
+    padding: 32px;
+    transition: all 0.2s ease;
+  }
+  .feature-card:hover { 
+    background: hsl(var(--accent) / 0.4);
+    border-color: hsl(var(--border));
+  }
+  .feature-card .fc-icon {
+    width: 40px; 
+    height: 40px; 
+    margin-bottom: 20px;
+    display: flex; 
+    align-items: center; 
+    justify-content: center;
+    background: hsl(var(--muted) / 0.5); 
+    border: 1px solid hsl(var(--border));
+    border-radius: calc(var(--radius) - 2px); 
+    color: hsl(var(--foreground));
+    font-size: 16px; 
+    font-weight: 600;
+    font-family: var(--mono);
+  }
+  .feature-card h3 { 
+    font-size: 18px; 
+    font-weight: 600; 
+    margin-bottom: 12px; 
+    letter-spacing: -0.02em;
+    color: hsl(var(--foreground));
+  }
+  .feature-card p { 
+    font-size: 15px; 
+    color: hsl(var(--muted-foreground)); 
+    line-height: 1.6; 
+  }
+
+  /* ─── CTA ─── */
+  .cta-section {
+    max-width: 680px; margin: 0 auto 100px; padding: 0 24px; text-align: center;
+    border-top: 1px solid hsl(var(--border)); padding-top: 80px;
+  }
+  .cta-section h2 { 
+    font-size: clamp(32px, 4vw, 40px); 
+    font-weight: 800; 
+    letter-spacing: -0.04em; 
+    margin-bottom: 16px;
+    color: hsl(var(--foreground));
+  }
+  .cta-section p { font-size: 17px; color: hsl(var(--muted-foreground)); line-height: 1.7; margin-bottom: 32px; }
+  .cta-actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+  /* ─── Footer ─── */
+  footer {
+    border-top: 1px solid hsl(var(--border)); padding: 24px;
+    text-align: center; font-size: 12px; color: hsl(var(--muted-foreground));
+  }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 768px) {
+    .features-grid { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .features { margin-bottom: 80px; }
+    .features-subtitle { font-size: 16px; margin-bottom: 48px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-icon">P</div>
+      <span>Papyrus</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="https://github.com" target="_blank">GitHub</a>
+      <a href="#download" class="nav-cta">Download</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <div class="hero-badge"><span class="dot"></span> Open Source · Local-First · Free</div>
+  <h1>Stop juggling 10 tools<br>to read one paper.</h1>
+  <p>Papyrus is a single, fast, local-first app for capturing papers, reading PDFs, taking notes, and publishing your research — without eating your RAM.</p>
+  <div class="hero-actions">
+    <a href="#download" class="btn-primary">Download for Windows</a>
+    <a href="https://github.com" class="btn-secondary" target="_blank">View on GitHub</a>
+  </div>
+</section>
+
+<!-- ═══ FEATURES ═══ -->
+<section class="features" id="features">
+  <h2>What it does</h2>
+  <p class="features-subtitle">Everything you need to read, annotate, and publish research papers — all in one fast, local-first app.</p>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="fc-icon">⌘</div>
+      <h3>Capture anywhere</h3>
+      <p>Chrome extension + ⌘⇧P. On any arxiv or OpenReview page, one keystroke adds the paper to your library.</p>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">◻</div>
+      <h3>Read & highlight</h3>
+      <p>Embedded PDF viewer with split-pane notes. Highlight passages — they auto-link to your annotations.</p>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">#</div>
+      <h3>Notes as markdown</h3>
+      <p>Every paper gets a real .md file on disk. Edit in Papyrus or Obsidian or VS Code. Your notes, your format.</p>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">◊</div>
+      <h3>Sketch connections</h3>
+      <p>tldraw-powered canvas for mapping concepts between papers. Drag paper nodes, draw arrows, add sticky notes.</p>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">⊞</div>
+      <h3>Organize your way</h3>
+      <p>Table view with fuzzy search, tags, status filters. Or canvas view to browse visually. Keyboard-first throughout.</p>
+    </div>
+    <div class="feature-card">
+      <div class="fc-icon">↗</div>
+      <h3>Publish & share</h3>
+      <p>One command exports your notes as a styled website. Push to GitHub, Vercel auto-deploys. Your domain.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section" id="download">
+  <h2>Start reading better</h2>
+  <p>Free, open source, and local-first. Download Papyrus and replace the 10-tool circus with one focused app.</p>
+  <div class="cta-actions">
+    <a href="#" class="btn-primary">Download for Windows</a>
+    <a href="https://github.com" class="btn-secondary" target="_blank">View on GitHub</a>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <p>Papyrus is open source under MIT. Built by Rishi.</p>
+</footer>
+
+</body>
+</html>
