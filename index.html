@@ -54,6 +54,8 @@
     display: flex; justify-content: space-between; align-items: center;
   }
   .logo { font-family: var(--heading); font-weight: 700; font-size: 24px; letter-spacing: -0.05em; color: #fff; }
+  .header-link { font-size: 12px; font-weight: 700; color: #888; text-decoration: none; text-transform: uppercase; letter-spacing: 0.1em; transition: color 0.2s; }
+  .header-link:hover { color: var(--accent); }
   .status { font-size: 11px; display: flex; align-items: center; gap: 8px; font-weight: 700; }
   .status-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
   @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
@@ -113,14 +115,14 @@
   .stat-value { font-size: 14px; font-weight: 800; color: var(--accent); }
 
   /* ─── Features ─── */
-  .features { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); }
   .feature-box {
     padding: 60px 40px;
     border-right: 1px solid var(--border);
     border-bottom: 1px solid var(--border);
     display: flex; flex-direction: column; gap: 16px;
   }
-  .feature-box:nth-child(even) { border-right: none; }
+  .feature-box:last-child { border-right: none; }
   .feature-box .tag { font-size: 10px; color: var(--accent); font-weight: 800; }
   .feature-box h3 { font-family: var(--heading); font-size: 32px; font-weight: 700; line-height: 0.9; text-transform: uppercase; color: #fff; }
   .feature-box p { font-size: 14px; line-height: 1.6; color: #666; max-width: 320px; }
@@ -182,17 +184,14 @@
   <div class="box-container">
     <header>
       <div class="logo">readxiv</div>
-      <div class="status">
-        <span class="status-dot"></span>
-        SYSTEM_STABLE
-      </div>
+      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="header-link">GitHub</a>
     </header>
 
     <section class="hero">
       <h1>RESEARCH<br>WITHOUT<br>LIMITS.</h1>
       <div class="hero-right">
-        <p>The local-first research operating system. No clouds. No latency. No distractions. Just you and the papers.</p>
-        <a href="#" class="btn">DOWNLOAD_WINDOWS_X64</a>
+        <p>A high-performance vault for the modern researcher's needs.</p>
+        <a href="#" class="btn">DOWNLOAD WINDOWS (Not available)</a>
       </div>
     </section>
 
@@ -200,57 +199,32 @@
       <div class="feature-box">
         <span class="tag">01 / INGESTION</span>
         <h3>INSTANT<br>CAPTURE.</h3>
-        <p>Bypass the download folder. One hotkey moves papers from arXiv directly into your vault.</p>
+        <p>Enter a link/end number from arxiv.</p>
       </div>
       <div class="feature-box">
         <span class="tag">02 / ANALYSIS</span>
         <h3>NATIVE<br>READER.</h3>
-        <p>A PDF engine built for speed. Linked annotations that live in your real markdown files.</p>
+        <p>Access your paper in our local first reader built for ease of reading and an inbuilt editor</p>
       </div>
       <div class="feature-box">
-        <span class="tag">03 / SPATIAL</span>
+        <span class="tag">03 / PUBLISH</span>
         <h3>VISUAL<br>CANVAS.</h3>
-        <p>Spatial research. Map connections on an infinite grid. Drag, drop, and link everything.</p>
-      </div>
-      <div class="feature-box">
-        <span class="tag">04 / PORTABLE</span>
-        <h3>ZERO<br>LOCK-IN.</h3>
-        <p>Plain text files. Standard BibTeX. Your research is portable, permanent, and private.</p>
+        <p>Publish your work, as is.</p>
       </div>
     </section>
 
-    <div class="marquee">
+    <!-- <div class="marquee">
       <div class="marquee-content">
         LOCAL-FIRST — NO CLOUD — MARKDOWN NATIVE — TAURI POWERED — FAST AS HELL — OPEN SOURCE — LOCAL-FIRST — NO CLOUD — MARKDOWN NATIVE — TAURI POWERED — FAST AS HELL — OPEN SOURCE — 
       </div>
-    </div>
+    </div> -->
 
-    <footer>
+    <!-- <footer>
       <div class="footer-col">
         <h4>readxiv</h4>
         <p style="font-size: 12px; color: #666; line-height: 1.4;">The high-performance workspace for the modern researcher.</p>
       </div>
-      <div class="footer-col">
-        <h4>SOURCE</h4>
-        <ul>
-          <li>GITHUB</li>
-          <li>LICENSE</li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h4>SYSTEM</h4>
-        <ul>
-          <li>WINDOWS</li>
-          <li>LINUX</li>
-          <li>MACOS</li>
-        </ul>
-      </div>
-    </footer>
-
-    <div class="copyright">
-      <div>© 2026 readxiv_OS</div>
-      <div>DESIGNED_FOR_RESEARCHERS</div>
-    </div>
+    </footer> -->
   </div>
 </body>
 </html>
