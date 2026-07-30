@@ -2,230 +2,404 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>readxiv — RESEARCH OS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ReadXiv is a focused place to keep, read, and take notes on research papers.">
+<meta name="theme-color" content="#111214">
+<title>ReadXiv</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@400;700;800&display=swap');
+  @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap');
 
   :root {
-    /* Merged Palette: Deep Charcoal from Rust + Zinc Accents from Brutalist */
-    --bg: #0d0d0d;
-    --fg: #e5e5e5;
-    --accent: #ea580c; /* Rust Orange */
-    --border: #262626;
-    --grid: #1a1a1a;
-    --mono: 'JetBrains Mono', monospace;
-    --heading: 'Space Grotesk', sans-serif;
+    --bg: #111214;
+    --surface: #18191d;
+    --raised: #1e1f24;
+    --fg: #f2f2ee;
+    --muted: #b2b1aa;
+    --quiet: #7b7b75;
+    --border: #393a40;
+    --signal: #8da99b;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --mono: 'DM Mono', 'Courier New', monospace;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  ::selection { background: #fff; color: #000; }
-  body { 
-    background: var(--bg); 
-    color: var(--fg); 
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-width: 320px;
+    background: var(--bg);
+    color: var(--fg);
     font-family: var(--mono);
     -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
   }
 
-  /* ─── Grid Background ─── */
-  .grid-bg {
-    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-    background-image: 
-      linear-gradient(to right, var(--grid) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-    background-size: 32px 32px;
-    z-index: -1;
+  a {
+    color: inherit;
   }
 
-  /* ─── Layout Containers ─── */
-  .box-container {
-    border-left: 1px solid var(--border);
-    border-right: 1px solid var(--border);
-    max-width: 1200px;
+  button {
+    font: inherit;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background: var(--fg);
+    color: var(--bg);
+  }
+
+  .page {
+    width: min(1240px, calc(100% - 48px));
     margin: 0 auto;
-    background: rgba(13, 13, 13, 0.8);
   }
 
-  /* ─── Header ─── */
   header {
-    border-bottom: 1px solid var(--border);
-    padding: 24px 40px;
-    display: flex; justify-content: space-between; align-items: center;
-  }
-  .logo { font-family: var(--heading); font-weight: 700; font-size: 24px; letter-spacing: -0.05em; color: #fff; }
-  .header-link { font-size: 12px; font-weight: 700; color: #888; text-decoration: none; text-transform: uppercase; letter-spacing: 0.1em; transition: color 0.2s; }
-  .header-link:hover { color: var(--accent); }
-  .status { font-size: 11px; display: flex; align-items: center; gap: 8px; font-weight: 700; }
-  .status-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
-  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
-
-  /* ─── Hero ─── */
-  .hero { 
-    padding: 120px 40px; 
-    border-bottom: 1px solid var(--border);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-  }
-  .hero h1 {
-    font-family: var(--heading);
-    font-size: clamp(48px, 8vw, 120px);
-    line-height: 0.85; font-weight: 700;
-    letter-spacing: -0.06em; text-transform: uppercase;
-    color: #fff;
-  }
-  .hero-right {
-    display: flex; flex-direction: column; justify-content: space-between;
-  }
-  .hero p {
-    font-size: 18px; line-height: 1.4; color: #888; margin-bottom: 40px;
-  }
-
-  .btn {
-    display: inline-block;
-    padding: 20px 40px;
-    background: var(--accent);
-    color: #000;
-    text-decoration: none;
-    font-weight: 800;
-    font-size: 16px;
-    border: 1px solid #fff;
-    transition: all 0.1s;
-    text-align: center;
-  }
-  .btn:hover {
-    background: #fff;
-    transform: translate(-4px, -4px);
-    box-shadow: 4px 4px 0 var(--accent);
-  }
-
-  /* ─── Stats Bar ─── */
-  .stats-bar {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    border-bottom: 1px solid var(--border);
-  }
-  .stat-item {
-    padding: 20px 40px;
-    border-right: 1px solid var(--border);
-  }
-  .stat-item:last-child { border-right: none; }
-  .stat-label { font-size: 10px; color: #555; margin-bottom: 4px; text-transform: uppercase; font-weight: 700; }
-  .stat-value { font-size: 14px; font-weight: 800; color: var(--accent); }
-
-  /* ─── Features ─── */
-  .features { display: grid; grid-template-columns: repeat(3, 1fr); }
-  .feature-box {
-    padding: 60px 40px;
-    border-right: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    display: flex; flex-direction: column; gap: 16px;
-  }
-  .feature-box:last-child { border-right: none; }
-  .feature-box .tag { font-size: 10px; color: var(--accent); font-weight: 800; }
-  .feature-box h3 { font-family: var(--heading); font-size: 32px; font-weight: 700; line-height: 0.9; text-transform: uppercase; color: #fff; }
-  .feature-box p { font-size: 14px; line-height: 1.6; color: #666; max-width: 320px; }
-
-  /* ─── Marquee ─── */
-  .marquee {
-    border-bottom: 1px solid var(--border);
-    padding: 12px 0;
-    overflow: hidden;
-    white-space: nowrap;
-    background: #000;
-  }
-  .marquee-content {
-    display: inline-block;
-    animation: marquee 40s linear infinite;
-    font-size: 12px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: #333;
-  }
-  @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
-
-  /* ─── Footer ─── */
-  footer {
-    padding: 40px;
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr;
-    gap: 40px;
-    border-bottom: 1px solid var(--border);
-  }
-  .footer-col h4 { margin-bottom: 16px; font-size: 11px; color: #444; text-transform: uppercase; }
-  .footer-col ul { list-style: none; }
-  .footer-col li { margin-bottom: 8px; font-size: 12px; font-weight: 700; color: #888; }
-
-  .copyright {
-    padding: 24px 40px;
-    font-size: 10px;
-    color: #333;
-    text-transform: uppercase;
+    height: 76px;
     display: flex;
-    justify-content: space-between;
+    align-items: center;
   }
 
-  @media (max-width: 1024px) {
-    .hero { grid-template-columns: 1fr; }
-    .features { grid-template-columns: 1fr; }
-    .feature-box { border-right: none; }
-    .stats-bar { grid-template-columns: repeat(2, 1fr); }
-    .stat-item:nth-child(even) { border-right: none; }
-    .stat-item:nth-child(1), .stat-item:nth-child(2) { border-bottom: 1px solid var(--border); }
-    footer { grid-template-columns: 1fr; }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--fg);
+    text-decoration: none;
+  }
+
+  .brand-mark {
+    width: 27px;
+    height: 27px;
+    border: 1px solid var(--quiet);
+    border-radius: 5px;
+    display: grid;
+    place-items: center;
+  }
+
+  .brand-mark svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  .brand-name {
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: -0.035em;
+  }
+
+  .hero {
+    min-height: calc(100vh - 76px);
+    padding: 64px 0 108px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(480px, 1.08fr);
+    gap: clamp(56px, 8vw, 104px);
+    align-items: center;
+  }
+
+  .hero-copy h1 {
+    max-width: 570px;
+    font-family: var(--serif);
+    font-size: clamp(58px, 5.6vw, 82px);
+    font-weight: 400;
+    line-height: 0.94;
+    letter-spacing: -0.047em;
+  }
+
+  .hero-copy h1 em {
+    color: var(--muted);
+    font-weight: 400;
+  }
+
+  .hero-description {
+    max-width: 560px;
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    margin-top: 34px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .button {
+    min-height: 47px;
+    padding: 0 20px;
+    border: 1px solid var(--fg);
+    background: var(--fg);
+    color: var(--bg);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.065em;
+    text-decoration: none;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+
+  .button:hover {
+    background: transparent;
+    color: var(--fg);
+  }
+
+  .terminal {
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    background: #0c0d0f;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+  }
+
+  .terminal-bar {
+    min-height: 42px;
+    padding: 5px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .setup-tabs {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .setup-tab {
+    min-height: 31px;
+    padding: 0 11px;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    background: transparent;
+    color: var(--quiet);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .setup-tab[aria-selected="true"] {
+    border-color: var(--border);
+    background: var(--surface);
+    color: var(--fg);
+  }
+
+  .setup-copy {
+    min-height: 31px;
+    padding: 0 10px;
+    border: 0;
+    background: transparent;
+    color: var(--quiet);
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .setup-copy:hover {
+    color: var(--fg);
+  }
+
+  .setup-copy[hidden] {
+    display: none;
+  }
+
+  .setup-panel[hidden] {
+    display: none;
+  }
+
+  .terminal-body {
+    min-height: 322px;
+    padding: 25px;
+    color: #c9c9c3;
+    font-size: 12px;
+    line-height: 2;
+    overflow-x: auto;
+  }
+
+  .terminal-body code {
+    font-family: inherit;
+    white-space: pre;
+  }
+
+  .agent-instruction {
+    white-space: pre-wrap !important;
+    overflow-wrap: anywhere;
+  }
+
+  .prompt {
+    color: var(--signal);
+  }
+
+  .comment {
+    color: var(--quiet);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 4px;
+  }
+
+  @media (max-width: 900px) {
+    .page {
+      width: min(100% - 30px, 1240px);
+    }
+
+    .hero {
+      min-height: auto;
+      padding: 74px 0 120px;
+      grid-template-columns: 1fr;
+    }
+
+    .hero-copy h1 {
+      max-width: 680px;
+    }
+
+    .hero-setup {
+      max-width: 680px;
+    }
+
+  }
+
+  @media (max-width: 600px) {
+    .hero-copy h1 {
+      font-size: clamp(50px, 15vw, 72px);
+    }
+
+    .hero-actions .button {
+      flex: 1 1 auto;
+    }
+
+    .terminal-body {
+      padding: 20px;
+      font-size: 10px;
+    }
+
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition: none !important;
+    }
   }
 </style>
 </head>
 <body>
-  <div class="grid-bg"></div>
-  
-  <div class="box-container">
-    <header>
-      <div class="logo">readxiv</div>
-      <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="header-link">GitHub</a>
-    </header>
+  <header class="page">
+    <a class="brand" href="#top" aria-label="ReadXiv home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M7 4.5v15M7 5h5.5a4 4 0 0 1 0 8H7m5 0 5 6" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="brand-name">readxiv</span>
+    </a>
+  </header>
 
-    <section class="hero">
-      <h1>RESEARCH<br>WITHOUT<br>LIMITS.</h1>
-      <div class="hero-right">
-        <p>A high-performance vault for the modern researcher's needs.</p>
-        <a href="#" class="btn">DOWNLOAD WINDOWS (Not available)</a>
+  <main>
+    <section class="hero page" id="top">
+      <div class="hero-copy">
+        <h1>You saved the paper. <em>Now read it.</em></h1>
+        <p class="hero-description">ReadXiv keeps your papers, reading progress, highlights, and notes together. Add an arXiv link or PDF, read it without changing tools, and find your way back when you return.</p>
+        <div class="hero-actions">
+          <a class="button" href="https://github.com/Rishik00/ReadXiv" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
+        </div>
+      </div>
+
+      <div class="hero-setup">
+        <div class="terminal" aria-label="ReadXiv setup">
+          <div class="terminal-bar">
+            <div class="setup-tabs" role="tablist" aria-label="Setup method">
+              <button class="setup-tab" id="setup-install-tab" type="button" role="tab" aria-selected="true" aria-controls="setup-install-panel">Install</button>
+              <button class="setup-tab" id="setup-agent-tab" type="button" role="tab" aria-selected="false" aria-controls="setup-agent-panel">For agents</button>
+            </div>
+            <button class="setup-copy" id="copy-agent-prompt" type="button" hidden>Copy prompt</button>
+          </div>
+          <div class="terminal-body setup-panel" id="setup-install-panel" role="tabpanel" aria-labelledby="setup-install-tab"><code><span class="prompt">›</span> git clone https://github.com/Rishik00/ReadXiv.git
+<span class="prompt">›</span> cd ReadXiv
+<span class="prompt">›</span> npm run install:all
+<span class="prompt">›</span> npm run build
+<span class="prompt">›</span> npm link
+
+<span class="comment"># Launch from anywhere</span>
+<span class="prompt">›</span> readxiv --app</code></div>
+          <div class="terminal-body setup-panel" id="setup-agent-panel" role="tabpanel" aria-labelledby="setup-agent-tab" hidden><code class="agent-instruction" id="agent-prompt-text">Set up ReadXiv from
+https://github.com/Rishik00/ReadXiv.
+
+Install dependencies with `npm run install:all`,
+build with `npm run build`, run `npm link`,
+then launch it with `readxiv --app`.
+
+Preserve any existing user data under `~/.papyrus`.</code></div>
+        </div>
       </div>
     </section>
+  </main>
 
-    <section class="features">
-      <div class="feature-box">
-        <span class="tag">01 / INGESTION</span>
-        <h3>INSTANT<br>CAPTURE.</h3>
-        <p>Enter a link/end number from arxiv.</p>
-      </div>
-      <div class="feature-box">
-        <span class="tag">02 / ANALYSIS</span>
-        <h3>NATIVE<br>READER.</h3>
-        <p>Access your paper in our local first reader built for ease of reading and an inbuilt editor</p>
-      </div>
-      <div class="feature-box">
-        <span class="tag">03 / PUBLISH</span>
-        <h3>VISUAL<br>CANVAS.</h3>
-        <p>Publish your work, as is.</p>
-      </div>
-    </section>
+<script>
+  const setupTabs = Array.from(document.querySelectorAll('.setup-tab'));
+  const setupPanels = setupTabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
+  const copyButton = document.getElementById('copy-agent-prompt');
 
-    <!-- <div class="marquee">
-      <div class="marquee-content">
-        LOCAL-FIRST — NO CLOUD — MARKDOWN NATIVE — TAURI POWERED — FAST AS HELL — OPEN SOURCE — LOCAL-FIRST — NO CLOUD — MARKDOWN NATIVE — TAURI POWERED — FAST AS HELL — OPEN SOURCE — 
-      </div>
-    </div> -->
+  function showSetup(index) {
+    setupTabs.forEach((tab, tabIndex) => {
+      const selected = tabIndex === index;
+      tab.setAttribute('aria-selected', String(selected));
+      setupPanels[tabIndex].hidden = !selected;
+    });
+    copyButton.hidden = index !== 1;
+  }
 
-    <!-- <footer>
-      <div class="footer-col">
-        <h4>readxiv</h4>
-        <p style="font-size: 12px; color: #666; line-height: 1.4;">The high-performance workspace for the modern researcher.</p>
-      </div>
-    </footer> -->
-  </div>
+  setupTabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => showSetup(index));
+    tab.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+      event.preventDefault();
+      const nextIndex = event.key === 'ArrowRight'
+        ? (index + 1) % setupTabs.length
+        : (index - 1 + setupTabs.length) % setupTabs.length;
+      showSetup(nextIndex);
+      setupTabs[nextIndex].focus();
+    });
+  });
+
+  copyButton.addEventListener('click', async () => {
+    const prompt = document.getElementById('agent-prompt-text').textContent.trim();
+    try {
+      await navigator.clipboard.writeText(prompt);
+      copyButton.textContent = 'Copied';
+      window.setTimeout(() => {
+        copyButton.textContent = 'Copy prompt';
+      }, 1600);
+    } catch {
+      copyButton.textContent = 'Select text';
+    }
+  });
+</script>
 </body>
 </html>
-
